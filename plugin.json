@@ -1,0 +1,59 @@
+{
+  "apiVersion": 1,
+  "id": "eidos.agent-devtools",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "0.4.3",
+  "i18n": {
+    "defaultLocale": "en",
+    "messages": { "en": "./locales/en.json", "zh-CN": "./locales/zh-CN.json" },
+    "readme": { "en": "./README.md", "zh-CN": "./README.zh-CN.md" }
+  },
+  "requires": {
+    "pluginApi": "3.21.0"
+  },
+  "agent": {
+    "observe": true,
+    "metrics": true,
+    "sessionTitles": true,
+    "tools": [
+      {
+        "id": "inspect",
+        "description": "Open an interactive Agent DevTools result only when the user requests agent diagnostics. Input is timeline, tools, performance, cache or usage. The result opens the inspector. It does not return private activity to the model.",
+        "entry": "./inspect.ts",
+        "ui": {
+          "title": "Agent DevTools",
+          "status": "Preparing diagnostics…",
+          "view": "inspector",
+          "fields": [
+            {
+              "key": "panel",
+              "label": "Panel"
+            }
+          ]
+        }
+      }
+    ],
+    "skills": [
+      {
+        "id": "inspect",
+        "description": "Show the interactive Agent DevTools timeline",
+        "body": "Call the Agent DevTools inspect tool once, choosing timeline, tools, performance (TPS or TTFT), cache or usage as requested. If the user also requests a task, complete that task first. Explain briefly that the user can expand the result. Never infer metrics from the tool response."
+      }
+    ]
+  },
+  "views": [
+    {
+      "id": "inspector",
+      "title": "Agent DevTools",
+      "kind": "page",
+      "entry": "./page.ts"
+    }
+  ],
+  "placements": [
+    {
+      "location": "navigation",
+      "view": "inspector"
+    }
+  ]
+}

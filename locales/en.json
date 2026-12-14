@@ -1,0 +1,4 @@
+{
+  "plugin.name": "Agent DevTools",
+  "plugin.description": "Monitor concurrent Agent sessions, trace tool calls and compare token usage, cache hits and response times."
+}

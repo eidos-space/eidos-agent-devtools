@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.eidos-plugin
+*.sha256
+.DS_Store

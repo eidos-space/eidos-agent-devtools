@@ -1,0 +1,4 @@
+{
+  "plugin.name": "Agent DevTools",
+  "plugin.description": "监控并发的 Agent 会话，追踪工具调用，对比 Token 用量、缓存命中率和响应速度。"
+}
